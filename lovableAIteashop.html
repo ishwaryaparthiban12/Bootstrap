@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SereniTea - Premium Organic Tea Shop</title>
+    <meta name="description" content="Discover the art of tea with SereniTea. Premium organic teas sourced from the world's finest gardens.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --tea-green: #2d5a47;
+            --tea-sage: #b8c9b8;
+            --tea-cream: #f5f0e8;
+            --tea-terracotta: #c96b4b;
+            --tea-brown: #4a3728;
+            --tea-gold: #d4a84b;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #1a3329;
+            background-color: #faf8f5;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--tea-green);
+            border-color: var(--tea-green);
+        }
+        
+        .btn-primary:hover {
+            background-color: #234536;
+            border-color: #234536;
+        }
+        
+        .btn-outline-primary {
+            color: var(--tea-green);
+            border-color: var(--tea-green);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--tea-green);
+            border-color: var(--tea-green);
+        }
+        
+        .text-primary {
+            color: var(--tea-green) !important;
+        }
+        
+        .text-accent {
+            color: var(--tea-terracotta) !important;
+        }
+        
+        .bg-cream {
+            background-color: var(--tea-cream);
+        }
+        
+        .bg-sage {
+            background-color: var(--tea-sage);
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--tea-green);
+        }
+        
+        .nav-link {
+            color: #1a3329 !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--tea-green) !important;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--tea-cream) 0%, #faf8f5 50%, rgba(184, 201, 184, 0.3) 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        
+        .hero-badge {
+            background-color: var(--tea-sage);
+            color: var(--tea-brown);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        
+        .hero-image {
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--tea-green);
+        }
+        
+        /* Tea Cards */
+        .tea-card {
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .tea-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .tea-card img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .tea-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .tea-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--tea-green);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .star-filled {
+            color: var(--tea-gold);
+        }
+        
+        .star-empty {
+            color: #ddd;
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: rgba(184, 201, 184, 0.2);
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(45, 90, 71, 0.1);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--tea-green);
+            font-size: 1.5rem;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--tea-green);
+            color: white;
+        }
+        
+        .contact-section .form-control {
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .contact-section .form-control::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .contact-section .form-control:focus {
+            background-color: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.4);
+            color: white;
+            box-shadow: none;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #1a3329;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .footer a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--tea-terracotta);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                Sereni<span class="text-accent">Tea</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#teas">Our Teas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-link position-relative p-0">
+                        <i class="bi bi-bag fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">
+                            0
+                        </span>
+                    </button>
+                    <a href="#teas" class="btn btn-primary">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section d-flex align-items-center">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 text-center text-lg-start">
+                    <span class="hero-badge mb-4 d-inline-block">✨ Premium Organic Teas</span>
+                    <h1 class="hero-title mb-4">
+                        Discover the
+                        <span class="d-block text-primary">Art of Tea</span>
+                    </h1>
+                    <p class="lead text-muted mb-4">
+                        Experience tranquility in every sip. Our hand-selected teas are sourced 
+                        from the world's finest gardens, bringing you nature's purest flavors.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start mb-5">
+                        <a href="#teas" class="btn btn-primary btn-lg">
+                            Explore Our Collection <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                        <a href="#about" class="btn btn-outline-primary btn-lg">
+                            Learn Our Story
+                        </a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-4 justify-content-center justify-content-lg-start">
+                        <div class="text-center">
+                            <div class="stat-number">50+</div>
+                            <div class="text-muted small">Tea Varieties</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stat-number">12</div>
+                            <div class="text-muted small">Countries</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stat-number">10k+</div>
+                            <div class="text-muted small">Happy Customers</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative animate-float">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&h=600&fit=crop" 
+                             alt="Elegant tea ceremony" 
+                             class="img-fluid hero-image w-100">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tea Collection Section -->
+    <section id="teas" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <span class="text-accent fw-medium text-uppercase small letter-spacing-2">Our Collection</span>
+                <h2 class="display-5 fw-bold mt-3 mb-4">Handpicked Premium Teas</h2>
+                <p class="lead text-muted mx-auto" style="max-width: 600px;">
+                    Each tea is carefully selected from renowned gardens around the world, 
+                    ensuring you receive only the finest quality leaves.
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Tea Card 1 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card tea-card h-100">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=400&h=400&fit=crop" 
+                                 class="card-img-top" alt="Ceremonial Matcha">
+                            <span class="tea-category">Green Tea</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2">
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <span class="text-muted small ms-1">(5.0)</span>
+                            </div>
+                            <h5 class="card-title">Ceremonial Matcha</h5>
+                            <p class="card-text text-muted small">Premium Japanese matcha, stone-ground to perfection. Rich in antioxidants.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h5 text-primary mb-0">$24.99</span>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="bi bi-bag me-1"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tea Card 2 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card tea-card h-100">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=400&h=400&fit=crop" 
+                                 class="card-img-top" alt="Earl Grey Supreme">
+                            <span class="tea-category">Black Tea</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2">
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star star-empty"></i>
+                                <span class="text-muted small ms-1">(4.0)</span>
+                            </div>
+                            <h5 class="card-title">Earl Grey Supreme</h5>
+                            <p class="card-text text-muted small">Classic black tea infused with bergamot oil. A timeless British tradition.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h5 text-primary mb-0">$18.99</span>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="bi bi-bag me-1"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tea Card 3 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card tea-card h-100">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&h=400&fit=crop" 
+                                 class="card-img-top" alt="Chamomile Dreams">
+                            <span class="tea-category">Herbal</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2">
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <span class="text-muted small ms-1">(5.0)</span>
+                            </div>
+                            <h5 class="card-title">Chamomile Dreams</h5>
+                            <p class="card-text text-muted small">Soothing blend of chamomile, lavender, and honey bush. Perfect for relaxation.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h5 text-primary mb-0">$16.99</span>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="bi bi-bag me-1"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tea Card 4 -->
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card tea-card h-100">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=400&h=400&fit=crop" 
+                                 class="card-img-top" alt="Formosa Oolong">
+                            <span class="tea-category">Oolong</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2">
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star-fill star-filled"></i>
+                                <i class="bi bi-star star-empty"></i>
+                                <span class="text-muted small ms-1">(4.0)</span>
+                            </div>
+                            <h5 class="card-title">Formosa Oolong</h5>
+                            <p class="card-text text-muted small">Traditional Taiwanese oolong with floral notes and honey-like sweetness.</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h5 text-primary mb-0">$28.99</span>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="bi bi-bag me-1"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#" class="text-primary fw-medium text-decoration-none">
+                    View All Products <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-5">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="text-accent fw-medium text-uppercase small">About SereniTea</span>
+                    <h2 class="display-5 fw-bold mt-3 mb-4">A Journey Through Time & Tradition</h2>
+                    <p class="text-muted mb-4">
+                        Founded in 2010, SereniTea began with a simple mission: to share the world's 
+                        finest teas while honoring centuries-old traditions. Our founder traveled 
+                        across continents, learning from master tea artisans and forming relationships 
+                        with sustainable tea gardens.
+                    </p>
+                    <p class="text-muted mb-4">
+                        Today, we continue that legacy, bringing you exceptional teas that tell a story 
+                        of craftsmanship, nature, and the timeless art of tea making.
+                    </p>
+                    <a href="#contact" class="text-primary fw-semibold text-decoration-none">
+                        Learn More About Our Journey <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <div class="feature-card h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-leaf"></i>
+                                </div>
+                                <h5>100% Organic</h5>
+                                <p class="text-muted small mb-0">All our teas are certified organic, grown without pesticides.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="feature-card h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-award"></i>
+                                </div>
+                                <h5>Premium Quality</h5>
+                                <p class="text-muted small mb-0">Hand-selected from the finest tea gardens worldwide.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="feature-card h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-heart"></i>
+                                </div>
+                                <h5>Ethically Sourced</h5>
+                                <p class="text-muted small mb-0">We partner directly with farmers for fair wages.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="feature-card h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-globe"></i>
+                                </div>
+                                <h5>Worldwide Origins</h5>
+                                <p class="text-muted small mb-0">From Japanese matcha to Indian Darjeeling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-5">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <span class="text-uppercase small opacity-75 letter-spacing-2">Get In Touch</span>
+                    <h2 class="display-5 fw-bold mt-3 mb-4">Join Our Tea Community</h2>
+                    <p class="lead opacity-75 mb-5">
+                        Subscribe to our newsletter for exclusive offers, brewing tips, and new arrivals.
+                    </p>
+                    <form class="row g-3 justify-content-center">
+                        <div class="col-12 col-md-8">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control form-control-lg" placeholder="Your Name">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control form-control-lg" placeholder="Your Email">
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-light btn-lg px-5">
+                                        Send Message <i class="bi bi-send ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="text-white mb-3" style="font-family: 'Cormorant Garamond', serif;">
+                        Sereni<span class="text-accent">Tea</span>
+                    </h4>
+                    <p class="opacity-75">
+                        Experience tranquility in every sip. Premium organic teas sourced from the world's finest gardens.
+                    </p>
+                    <div class="d-flex gap-2 mt-4">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home">Home</a></li>
+                        <li class="mb-2"><a href="#teas">Our Teas</a></li>
+                        <li class="mb-2"><a href="#about">About Us</a></li>
+                        <li class="mb-2"><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white mb-3">Tea Types</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Green Tea</a></li>
+                        <li class="mb-2"><a href="#">Black Tea</a></li>
+                        <li class="mb-2"><a href="#">Herbal Tea</a></li>
+                        <li class="mb-2"><a href="#">Oolong Tea</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="text-white mb-3">Contact Info</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-geo-alt me-2"></i> 123 Tea Lane, Garden District</li>
+                        <li class="mb-2"><i class="bi bi-envelope me-2"></i> hello@serenitea.com</li>
+                        <li class="mb-2"><i class="bi bi-telephone me-2"></i> (555) 123-4567</li>
+                        <li class="mb-2"><i class="bi bi-clock me-2"></i> Mon-Sat: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 opacity-75">© 2024 SereniTea. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="me-3">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

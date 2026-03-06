@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<!-- 
+  This line tells the browser we're using HTML5.
+  DOCTYPE = Document Type Declaration.
+-->
+<html lang="en">
+<!-- 
+  <html> is the root element that wraps everything.
+  lang="en" tells search engines this page is in English (helps with SEO).
+-->
+
+<head>
+  <!-- 
+    <head> contains metadata — info ABOUT the page, not visible content.
+    Think of it as the "settings" section.
+  -->
+  
+  <meta charset="UTF-8" />
+  <!-- 
+    charset="UTF-8" lets us use special characters like emojis 🍦 
+    and international letters like é, ñ, etc.
+  -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 
+    This makes the site responsive on mobile devices.
+    Without this, phones would show the desktop version zoomed out.
+  -->
+
+  <title>Sweet Scoops - Handcrafted Ice Cream</title>
+  <!-- 
+    <title> appears in the browser tab. Keep it under 60 characters 
+    and include your main keyword for SEO.
+  -->
+
+  <meta name="description" content="Handcrafted ice cream made with love, real ingredients, and a sprinkle of happiness." />
+  <!-- 
+    Meta description appears in Google search results below the title.
+    Keep it under 160 characters. This helps attract clicks.
+  -->
+
+  <!-- 
+    ===== GOOGLE FONTS =====
+    We load two fonts from Google's free font library:
+    1. Pacifico — a fun cursive/script font for headings
+    2. Nunito — a friendly rounded sans-serif for body text
+    
+    The "link" tag tells the browser to download these fonts.
+    "weights" (400, 600, 700, 800) = thin to bold variations.
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* 
+      =============================================
+      ===== CSS STYLES (ALL STYLING GOES HERE) =====
+      =============================================
+      
+      CSS = Cascading Style Sheets
+      It controls how HTML elements LOOK (colors, sizes, spacing, layout).
+      
+      The "*" selector means "apply to ALL elements".
+    */
+
+    /* ===== CSS RESET & BASE STYLES ===== */
+    
+    * {
+      margin: 0;          /* Remove default spacing outside elements */
+      padding: 0;         /* Remove default spacing inside elements */
+      box-sizing: border-box; 
+      /* 
+        box-sizing: border-box makes width/height include padding and border.
+        Without this, a 300px wide box with 20px padding would actually be 340px wide.
+        With border-box, it stays at 300px (padding is included inside).
+      */
+    }
+
+    /* 
+      ===== CSS VARIABLES (Custom Properties) =====
+      
+      Variables store values we reuse throughout the CSS.
+      Defined with "--name" and used with "var(--name)".
+      
+      WHY? If we want to change the pink color, we change it in ONE place
+      instead of finding and replacing it in 20 different rules.
+      
+      HSL Color Format: hsl(Hue, Saturation%, Lightness%)
+      - Hue (0-360): The color wheel position (0=red, 120=green, 240=blue)
+      - Saturation: How vivid (0%=gray, 100%=pure color)
+      - Lightness: How light (0%=black, 50%=normal, 100%=white)
+    */
+    :root {
+      --primary: hsl(340, 82%, 65%);         /* Strawberry pink — our brand color */
+      --primary-light: hsl(340, 60%, 94%);   /* Very light pink — subtle backgrounds */
+      --primary-dark: hsl(340, 50%, 30%);    /* Dark pink — text on light pink */
+      --background: hsl(30, 50%, 97%);       /* Warm cream — page background */
+      --foreground: hsl(20, 30%, 15%);       /* Dark brown — main text color */
+      --card-bg: hsl(0, 0%, 100%);           /* Pure white — card backgrounds */
+      --muted: hsl(20, 15%, 50%);            /* Medium brown — secondary text */
+      --accent: hsl(160, 50%, 88%);          /* Mint green — badges and highlights */
+      --accent-dark: hsl(160, 40%, 25%);     /* Dark green — text on mint */
+      --border: hsl(30, 30%, 88%);           /* Light tan — border lines */
+      --radius: 1rem;                         /* 16px — how round our corners are */
+    }
+
+    /* 
+      BODY STYLES:
+      Applied to the entire page. Sets the default font, colors, 
+      and removes any scrollbar jumpiness with smooth scrolling.
+    */
+    body {
+      font-family: 'Nunito', sans-serif;  /* Default font for all text */
+      color: var(--foreground);           /* Default text color (dark brown) */
+      background-color: var(--background); /* Page background (cream) */
+      line-height: 1.6;                   /* Space between lines (1.6x font size) */
+      scroll-behavior: smooth;            /* Smooth scrolling when clicking anchor links */
+    }
+
+    /* 
+      ===== REUSABLE CONTAINER =====
+      Centers content and limits its maximum width.
+      Used inside every section to keep content readable.
+      
+      "max-width: 1200px" prevents text from stretching 
+      too wide on large monitors (hard to read).
+    */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;       /* Centers the container horizontally */
+      padding: 0 1.5rem;    /* 24px padding on left and right sides */
+    }
+
+    /* ===================================================
+       ===== NAVIGATION BAR (Top of every page) =====
+       =================================================== */
+    
+    .navbar {
+      position: sticky;     /* Sticks to the top when you scroll down */
+      top: 0;               /* Sticks at 0px from the top edge */
+      z-index: 100;         /* Appears above all other content */
+      background: rgba(255, 255, 255, 0.9);  /* White at 90% opacity */
+      backdrop-filter: blur(12px);            /* Blurs content behind it (frosted glass) */
+      border-bottom: 1px solid var(--border); /* Thin line at the bottom */
+    }
+
+    /* 
+      NAV CONTAINER:
+      Flexbox arranges the logo and links in a horizontal row.
+      "justify-content: space-between" pushes them to opposite ends.
+      "align-items: center" vertically centers them.
+    */
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* LOGO: Uses the Pacifico cursive font */
+    .nav-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.75rem;
+      color: var(--primary);
+      text-decoration: none;   /* Removes the underline from the link */
+    }
+
+    /* 
+      NAV LINKS:
+      Also uses flexbox to arrange links horizontally with gaps.
+      "list-style: none" removes bullet points from the <ul>.
+    */
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;             /* 32px space between each link */
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      transition: color 0.3s ease;  
+      /* 
+        "transition" creates smooth animation when a property changes.
+        Here, when color changes (on hover), it takes 0.3 seconds.
+      */
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);   /* Pink on hover */
+    }
+
+    /* 
+      HAMBURGER MENU (mobile only):
+      Hidden on desktop ("display: none").
+      Shown on mobile via a media query below.
+    */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.75rem;
+      cursor: pointer;        /* Shows a hand cursor on hover */
+      color: var(--foreground);
+    }
+
+    /* ==========================================
+       ===== HERO SECTION (Main Banner) =====
+       ========================================== */
+    
+    /* 
+      GRADIENT BACKGROUND:
+      "linear-gradient" creates a smooth color transition.
+      135deg = diagonal direction (top-left to bottom-right).
+      Three color stops: light pink → cream → light mint.
+    */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--background) 50%, hsl(160, 50%, 93%) 100%);
+      min-height: 80vh;      /* At least 80% of the screen height */
+      display: flex;
+      align-items: center;   /* Vertically centers the content */
+    }
+
+    /* 
+      HERO CONTENT:
+      Flexbox with "row" direction on desktop (side by side).
+      "gap: 3rem" adds space between the text and image sides.
+    */
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      padding: 4rem 0;
+    }
+
+    /* "flex: 1" makes each side take equal width */
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.5rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;      /* Tighter line spacing for headings */
+    }
+
+    .hero-text p {
+      font-size: 1.25rem;
+      color: rgba(20, 15, 10, 0.7);  /* Foreground color at 70% opacity */
+      margin-bottom: 2rem;
+      max-width: 500px;       /* Prevents text lines from being too wide */
+    }
+
+    /* 
+      CTA BUTTON (Call to Action):
+      "display: inline-block" allows setting width/padding on a link.
+      "border-radius: 50px" makes it a pill/capsule shape.
+      "transform: scale(1.05)" on hover makes it slightly bigger.
+      "box-shadow" adds depth beneath the button.
+    */
+    .cta-button {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .cta-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* HERO IMAGE */
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 1.5rem;     /* Rounded corners */
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);  /* Dramatic shadow */
+      animation: float 3s ease-in-out infinite;        /* Floating animation */
+    }
+
+    /* 
+      FLOAT ANIMATION:
+      @keyframes defines a custom animation.
+      The image moves up 12px at the halfway point, then back down.
+      "infinite" means it repeats forever.
+    */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* =============================================
+       ===== FLAVORS SECTION (Menu Grid) =====
+       ============================================= */
+    
+    .flavors {
+      padding: 5rem 0;
+    }
+
+    /* Section heading styles (reused across sections) */
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5rem;
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;       /* These two lines center the text block */
+      margin-right: auto;
+    }
+
+    /* 
+      FLAVOR GRID:
+      CSS Grid creates a responsive grid layout.
+      "repeat(auto-fit, minmax(320px, 1fr))":
+      - auto-fit = as many columns as will fit
+      - minmax(320px, 1fr) = each column is at least 320px, 
+        but can grow to fill available space
+      This makes it automatically responsive without media queries!
+    */
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    /* 
+      FLAVOR CARD:
+      Each card has a hover effect that lifts it up (-8px)
+      and increases its shadow, creating a "floating" feeling.
+      "overflow: hidden" clips the image inside the rounded corners.
+    */
+    .flavor-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    /* 
+      IMAGE CONTAINER:
+      "position: relative" allows us to position the badge 
+      absolutely inside this container.
+      "overflow: hidden" clips the zoomed-in image on hover.
+    */
+    .flavor-card .card-image {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flavor-card .card-image img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;   
+      /* 
+        object-fit: cover makes the image fill the area 
+        without stretching. Parts that don't fit get cropped.
+      */
+      transition: transform 0.5s ease;
+    }
+
+    /* Image zooms in slightly when hovering the card */
+    .flavor-card:hover .card-image img {
+      transform: scale(1.1);
+    }
+
+    /* 
+      BADGE:
+      Positioned in the top-right corner of the image.
+      "position: absolute" takes it out of normal flow 
+      and positions it relative to the .card-image container.
+    */
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Card text area */
+    .card-info {
+      padding: 1.25rem;
+    }
+
+    .card-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-info p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Price and button row */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    /* 
+      ADD TO CART BUTTON:
+      Starts with a light pink background.
+      On hover, switches to the primary pink with white text.
+    */
+    .add-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ==========================================
+       ===== ABOUT SECTION (Our Story) =====
+       ========================================== */
+    
+    .about {
+      padding: 5rem 0;
+      background: var(--primary-light);   /* Light pink background */
+    }
+
+    /* Feature cards grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.5rem;
+      margin-top: 1rem;
+    }
+
+    .feature-item {
+      text-align: center;
+    }
+
+    /* 
+      ICON CIRCLE:
+      A circle that holds the emoji icon.
+      "border-radius: 50%" makes a perfect circle.
+      We use a semi-transparent pink background.
+    */
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(236, 100, 142, 0.1);  /* Primary at 10% opacity */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-size: 1.75rem;
+    }
+
+    .feature-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-item p {
+      color: var(--primary-dark);
+      opacity: 0.7;
+      line-height: 1.7;
+    }
+
+    /* ===================================
+       ===== FOOTER (Bottom Section) =====
+       =================================== */
+    
+    .footer {
+      background: var(--foreground);   /* Dark brown background */
+      color: var(--background);        /* Cream text */
+      padding: 4rem 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .footer h3 {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.75rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .footer h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer p,
+    .footer li {
+      color: rgba(255, 255, 255, 0.7);  /* White at 70% opacity */
+      line-height: 1.8;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer li {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Contact items with emoji icons */
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Copyright bar at the very bottom */
+    .copyright {
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.85rem;
+    }
+
+    /* ==============================================
+       ===== MEDIA QUERIES (Responsive Design) =====
+       ============================================== 
+       
+       Media queries apply different styles based on screen size.
+       "max-width: 768px" targets screens SMALLER than 768px (tablets & phones).
+       
+       This is how we make the site look good on all devices:
+       - Stack columns vertically on mobile
+       - Show hamburger menu instead of nav links
+       - Reduce font sizes
+    */
+    @media (max-width: 768px) {
+      /* Show hamburger, hide desktop links */
+      .nav-toggle {
+        display: block;
+      }
+      
+      .nav-links {
+        display: none;           /* Hidden by default on mobile */
+        flex-direction: column;  /* Stack vertically when shown */
+        position: absolute;
+        top: 100%;               /* Below the navbar */
+        left: 0;
+        right: 0;
+        background: var(--card-bg);
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        gap: 0.5rem;
+      }
+
+      /* When "active" class is added (via JavaScript), show the menu */
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 0.5rem 0;
+      }
+
+      /* Hero: Stack image below text on mobile */
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 0;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 
+    ===== NAVIGATION BAR =====
+    <nav> = semantic HTML tag for navigation areas.
+    Semantic tags help screen readers and search engines 
+    understand the page structure.
+  -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <!-- Logo (links to top of page) -->
+      <a href="#" class="nav-logo">Sweet Scoops</a>
+
+      <!-- 
+        Desktop Navigation Links:
+        <ul> = unordered list, <li> = list item
+        <a href="#flavors"> = clicking scrolls to the element with id="flavors"
+      -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#">Home</a></li>
+        <li><a href="#flavors">Flavors</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- 
+        Hamburger Button (mobile only):
+        onclick calls a JavaScript function to toggle the menu.
+        &#9776; is the HTML entity for the hamburger icon (☰).
+      -->
+      <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')">
+        &#9776;
+      </button>
+    </div>
+  </nav>
+
+  <!-- 
+    ===== HERO SECTION =====
+    <section> = semantic tag for a thematic section of content.
+    This is the big banner visitors see first.
+  -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <!-- <h1> = main heading (only ONE per page for SEO) -->
+        <h1>Sweet Scoops</h1>
+        <p>Handcrafted ice cream made with love, real ingredients, and a sprinkle of happiness.</p>
+        <!-- CTA link styled as a button. href="#flavors" scrolls to the flavors section -->
+        <a href="#flavors" class="cta-button">Explore Flavors 🍦</a>
+      </div>
+      <div class="hero-image">
+        <!-- 
+          <img> displays an image.
+          - src = the image URL (using a placeholder service here)
+          - alt = description for screen readers and when image fails to load
+          
+          💡 TIP: Replace this URL with your own image!
+        -->
+        <img 
+          src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600" 
+          alt="Colorful ice cream cone with multiple scoops"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    ===== FLAVORS SECTION =====
+    id="flavors" allows the nav link href="#flavors" to scroll here.
+  -->
+  <section class="flavors" id="flavors">
+    <div class="container">
+      <h2 class="section-title">Our Flavors</h2>
+      <p class="section-subtitle">
+        Each flavor is handcrafted daily using the finest ingredients sourced from around the world.
+      </p>
+
+      <!-- 
+        FLAVOR GRID:
+        Each .flavor-card follows the same structure:
+        1. Image with optional badge
+        2. Info area with name, description, price, and button
+      -->
+      <div class="flavor-grid">
+
+        <!-- CARD 1: Chocolate Dream -->
+        <div class="flavor-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400" alt="Chocolate ice cream" />
+            <span class="badge">Popular</span>
+          </div>
+          <div class="card-info">
+            <h3>Chocolate Dream</h3>
+            <p>Rich Belgian chocolate with a velvety smooth finish.</p>
+            <div class="card-footer">
+              <span class="price">$4.50</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: Classic Vanilla -->
+        <div class="flavor-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1570197571499-166b36435e9f?w=400" alt="Vanilla ice cream" />
+          </div>
+          <div class="card-info">
+            <h3>Classic Vanilla</h3>
+            <p>Madagascar vanilla bean with real specks of flavor.</p>
+            <div class="card-footer">
+              <span class="price">$4.00</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Strawberry Bliss -->
+        <div class="flavor-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1633933358116-a27b902fad35?w=400" alt="Strawberry ice cream" />
+            <span class="badge">New</span>
+          </div>
+          <div class="card-info">
+            <h3>Strawberry Bliss</h3>
+            <p>Fresh strawberries blended into creamy perfection.</p>
+            <div class="card-footer">
+              <span class="price">$4.50</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4: Mint Choco Chip -->
+        <div class="flavor-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1505394033641-40c6ad1178d7?w=400" alt="Mint chocolate chip ice cream" />
+          </div>
+          <div class="card-info">
+            <h3>Mint Choco Chip</h3>
+            <p>Cool peppermint with dark chocolate chip pieces.</p>
+            <div class="card-footer">
+              <span class="price">$4.75</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5: Salted Caramel -->
+        <div class="flavor-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?w=400" alt="Salted caramel ice cream" />
+            <span class="badge">Best Seller</span>
+          </div>
+          <div class="card-info">
+            <h3>Salted Caramel</h3>
+            <p>Buttery caramel with a touch of sea salt crystals.</p>
+            <div class="card-footer">
+              <span class="price">$5.00</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 6: Mango Sorbet -->
+        <div class="flavor-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=400" alt="Mango sorbet" />
+          </div>
+          <div class="card-info">
+            <h3>Mango Sorbet</h3>
+            <p>Tropical mango bursting with natural sweetness.</p>
+            <div class="card-footer">
+              <span class="price">$4.25</span>
+              <button class="add-btn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    ===== ABOUT SECTION =====
+    Tells the shop's story with three feature highlights.
+  -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">Our Story</h2>
+      <p class="section-subtitle">
+        What makes Sweet Scoops special? It's the passion behind every flavor.
+      </p>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-item">
+          <div class="feature-icon">🍦</div>
+          <h3>Handcrafted Daily</h3>
+          <p>Every batch is made fresh each morning using time-honored recipes and premium ingredients.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-item">
+          <div class="feature-icon">❤️</div>
+          <h3>Made with Love</h3>
+          <p>Family-owned since 1985, we pour our hearts into every scoop we serve.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-item">
+          <div class="feature-icon">🌿</div>
+          <h3>Natural Ingredients</h3>
+          <p>No artificial colors or preservatives — just pure, real flavors from nature.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    ===== FOOTER =====
+    <footer> = semantic tag for the page footer.
+    Contains contact info, hours, and copyright.
+  -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Column 1: Brand -->
+        <div>
+          <h3>Sweet Scoops</h3>
+          <p>Spreading happiness one scoop at a time since 1985. Visit us for a taste of pure joy!</p>
+        </div>
+
+        <!-- Column 2: Hours -->
+        <div>
+          <h4>🕐 Opening Hours</h4>
+          <ul>
+            <li><span>Monday – Friday</span><span>10am – 9pm</span></li>
+            <li><span>Saturday</span><span>9am – 10pm</span></li>
+            <li><span>Sunday</span><span>11am – 8pm</span></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact -->
+        <div>
+          <h4>Get in Touch</h4>
+          <div class="contact-item">
+            <span>📍</span>
+            <span>123 Sundae Street, Flavor Town, CA 90210</span>
+          </div>
+          <div class="contact-item">
+            <span>📞</span>
+            <span>(555) 123-4567</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2025 Sweet Scoops Ice Cream. All rights reserved. Made with 🍦 & ❤️
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
